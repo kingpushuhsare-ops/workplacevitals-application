@@ -1,0 +1,8 @@
+{
+    "name": "Mawoho Nurse",
+    "short_name": "Mawoho Nurse",
+    "start_url": ".",
+    "display": "standalone",
+    "theme_color": "#1E88E5",
+    "background_color": "#ffffff"
+  }
