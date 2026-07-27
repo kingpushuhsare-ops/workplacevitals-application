@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>iPhone Dynamic Island - Mawoho Nurse</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1c1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .iphone {
+      width: 390px;
+      height: 844px;
+      background: #000;
+      border-radius: 48px;
+      box-shadow: 
+        0 0 0 8px #3a3d42,
+        0 0 0 12px #2a2c2e,
+        0 25px 50px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+    .screen-bg {
+      position: absolute;
+      inset: 0;
+      background: #f2f2f7;
+    }
+    .status-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 54px;
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 26px 8px;
+      pointer-events: none;
+    }
+    .status-time {
+      font-size: 15px;
+      font-weight: 600;
+      color: #000;
+      letter-spacing: -0.3px;
+      font-family: -apple-system, system-ui, sans-serif;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .battery-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+    }
+    .battery-body {
+      width: 25px;
+      height: 12px;
+      border: 1.5px solid #000;
+      border-radius: 3px;
+      position: relative;
+      padding: 1.5px;
+    }
+    .battery-fill {
+      width: 80%;
+      height: 100%;
+      background: #000;
+      border-radius: 1.5px;
+    }
+    .battery-nub {
+      width: 2px;
+      height: 5px;
+      background: #000;
+      border-radius: 0 1px 1px 0;
+      margin-left: 1px;
+    }
+    .dynamic-island {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 36px;
+      background: #111;
+      border-radius: 28px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      pointer-events: none;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.08);
+    }
+    .island-left  { width: 10px; height: 10px; background: #1c1c1c; border-radius: 50%; }
+    .island-mid   { width: 8px;  height: 8px;  background: #1c1c1c; border-radius: 50%; }
+    .island-right { width: 16px; height: 8px;  background: #1c1c1c; border-radius: 4px; }
+    .app-area {
+      position: absolute;
+      top: 54px; left: 0; right: 0; bottom: 34px;
+      overflow: hidden;
+    }
+    .app-area iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: white;
+    }
+    .home-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 5px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 100px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .power-btn   { position: absolute; right: -3px; top: 130px; width: 4px; height: 90px; background: #3a3d42; border-radius: 2px; }
+    .volume-up   { position: absolute; left: -3px;  top: 120px; width: 4px; height: 50px; background: #3a3d42; border-radius: 2px; }
+    .volume-down { position: absolute; left: -3px;  top: 180px; width: 4px; height: 50px; background: #3a3d42; border-radius: 2px; }
+    .mute-switch { position: absolute; left: -3px;  top: 85px;  width: 4px; height: 30px; background: #4a4d52; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <div class="iphone">
+    <div class="screen-bg"></div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-time" id="clock">9:41 AM</span>
+      <div class="status-icons">
+        <!-- Signal -->
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none">
+          <rect x="0"    y="7"   width="3" height="5"    rx="1" fill="#000"/>
+          <rect x="4.5"  y="5"   width="3" height="7"    rx="1" fill="#000"/>
+          <rect x="9"    y="2.5" width="3" height="9.5"  rx="1" fill="#000"/>
+          <rect x="13.5" y="0"   width="3" height="12"   rx="1" fill="#000"/>
+        </svg>
+        <!-- WiFi -->
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 9.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" fill="#000"/>
+          <path d="M4.4 6.8A5.1 5.1 0 0 1 8 5.4c1.4 0 2.7.55 3.6 1.4" stroke="#000" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M1.6 4A8.5 8.5 0 0 1 8 1.5 8.5 8.5 0 0 1 14.4 4" stroke="#000" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <!-- Battery -->
+        <div class="battery-wrap">
+          <div class="battery-body"><div class="battery-fill"></div></div>
+          <div class="battery-nub"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Island -->
+    <div class="dynamic-island">
+      <div class="island-left"></div>
+      <div class="island-mid"></div>
+      <div class="island-right"></div>
+    </div>
+
+    <!-- App iframe -->
+    <div class="app-area">
+      <iframe src="http://localhost:62173/"></iframe>
+    </div>
+
+    <!-- Home Bar -->
+    <div class="home-bar"></div>
+
+    <!-- Hardware Buttons -->
+    <div class="power-btn"></div>
+    <div class="volume-up"></div>
+    <div class="volume-down"></div>
+    <div class="mute-switch"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours(), m = now.getMinutes();
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      document.getElementById('clock').textContent = h + ':' + String(m).padStart(2, '0') + ' ' + ampm;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+  </script>
+</body>
+</html>
+
+
+

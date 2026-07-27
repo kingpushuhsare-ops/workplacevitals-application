@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1036834288601",
+    "project_id": "mawoho-nurse",
+    "storage_bucket": "mawoho-nurse.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1036834288601:android:08f3c6a32358f5d9b5dfc8",
+        "android_client_info": {
+          "package_name": "com.example.workplacevitals_application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9xgAav6Z1F5Mr37yxVE0AD_C3FFYyRd0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
