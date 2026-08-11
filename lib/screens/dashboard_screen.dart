@@ -441,10 +441,11 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text('My Profile',
+        title: Text('Profile',
             style: poppins(size: 20, weight: FontWeight.w700)),
         foregroundColor: Colors.white,
         centerTitle: true,
@@ -461,259 +462,409 @@ class _ProfilePageState extends State<ProfilePage> {
               ? Center(
                   child: Text('Could not load profile.',
                       style: poppins(color: MWColors.muted)))
-              : SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                  child: Column(
-                    children: [
-                      // ── Hero card ──────────────────────────────────────
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 28, horizontal: 20),
+              : Stack(
+                  children: [
+                    // ── Ambient glow behind the hero ──────────────────
+                    Positioned(
+                      top: -60,
+                      right: -60,
+                      child: Container(
+                        width: 260,
+                        height: 260,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: MWColors.borderCyan),
-                          gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFF0A2040),
-                              Color(0xFF0E3050),
-                              Color(0xFF0A2040),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(colors: [
+                            MWColors.cyan.withValues(alpha: 0.16),
+                            Colors.transparent,
+                          ]),
                         ),
-                        child: Column(
-                          children: [
-                            Container(
-                              width: 80,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: MWColors.cyanDim,
-                                borderRadius: BorderRadius.circular(22),
-                                border: Border.all(
-                                    color: MWColors.borderCyan, width: 1.5),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: MWColors.cyan.withValues(alpha: 0.2),
-                                    blurRadius: 20,
-                                    offset: const Offset(0, 6),
+                      ),
+                    ),
+                    SingleChildScrollView(
+                      padding: EdgeInsets.fromLTRB(
+                          16, MediaQuery.of(context).padding.top + 78, 16, 32),
+                      child: Column(
+                        children: [
+                          // ── Hero card ──────────────────────────────
+                          Stack(
+                            clipBehavior: Clip.none,
+                            alignment: Alignment.topCenter,
+                            children: [
+                              Container(
+                                width: double.infinity,
+                                margin: const EdgeInsets.only(top: 44),
+                                padding:
+                                    const EdgeInsets.fromLTRB(20, 54, 20, 24),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(28),
+                                  border: Border.all(
+                                      color: MWColors.borderCyan, width: 1),
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFF061A33),
+                                      Color(0xFF0D3958),
+                                      Color(0xFF082A48),
+                                    ],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
                                   ),
-                                ],
-                              ),
-                              child: const Icon(Icons.medical_services_rounded,
-                                  size: 38, color: MWColors.cyan),
-                            ),
-                            const SizedBox(height: 14),
-                            Text(nurse.fullName,
-                                style:
-                                    poppins(size: 22, weight: FontWeight.w700)),
-                            const SizedBox(height: 3),
-                            Text('Registered Nurse',
-                                style:
-                                    poppins(size: 12, color: MWColors.muted)),
-                            const SizedBox(height: 16),
-                            StreamBuilder<QuerySnapshot>(
-                              stream: FirebaseService.questions
-                                  .where('assignedNurseId', isEqualTo: uid)
-                                  .where('status', isEqualTo: 'answered')
-                                  .snapshots(),
-                              builder: (context, snap) {
-                                final count = snap.data?.docs.length ?? 0;
-                                return Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 24, vertical: 12),
-                                  decoration: BoxDecoration(
-                                    color: MWColors.cyanDim,
-                                    borderRadius: BorderRadius.circular(14),
-                                    border:
-                                        Border.all(color: MWColors.borderCyan),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text('$count',
-                                          style: poppins(
-                                              size: 28,
-                                              weight: FontWeight.w700,
-                                              color: MWColors.cyanText)),
-                                      const SizedBox(width: 10),
-                                      Text('Questions\nAnswered',
-                                          style: poppins(
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color:
+                                          MWColors.cyan.withValues(alpha: 0.14),
+                                      blurRadius: 32,
+                                      offset: const Offset(0, 16),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(nurse.fullName,
+                                        textAlign: TextAlign.center,
+                                        style: poppins(
+                                            size: 21,
+                                            weight: FontWeight.w700)),
+                                    const SizedBox(height: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: MWColors.cyanDim,
+                                        borderRadius:
+                                            BorderRadius.circular(20),
+                                        border: Border.all(
+                                            color: MWColors.borderCyan,
+                                            width: 0.8),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(Icons.verified_rounded,
                                               size: 12,
+                                              color: MWColors.cyanText),
+                                          const SizedBox(width: 5),
+                                          Text('REGISTERED NURSE',
+                                              style: poppins(
+                                                  size: 9.5,
+                                                  weight: FontWeight.w600,
+                                                  color: MWColors.cyanText,
+                                                  spacing: 1.1)),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 22),
+                                    StreamBuilder<QuerySnapshot>(
+                                      stream: FirebaseService.questions
+                                          .where('assignedNurseId',
+                                              isEqualTo: uid)
+                                          .where('status',
+                                              isEqualTo: 'answered')
+                                          .snapshots(),
+                                      builder: (context, snap) {
+                                        final count =
+                                            snap.data?.docs.length ?? 0;
+                                        return Container(
+                                          width: double.infinity,
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 16),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white
+                                                .withValues(alpha: 0.05),
+                                            borderRadius:
+                                                BorderRadius.circular(16),
+                                            border: Border.all(
+                                                color: Colors.white
+                                                    .withValues(alpha: 0.09)),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text('$count',
+                                                  style: poppins(
+                                                      size: 30,
+                                                      weight: FontWeight.w700,
+                                                      color:
+                                                          MWColors.cyanText)),
+                                              const SizedBox(width: 12),
+                                              Text('Questions\nAnswered',
+                                                  style: poppins(
+                                                      size: 11.5,
+                                                      color: MWColors.muted,
+                                                      height: 1.35)),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              // ── Avatar overlapping the hero's top edge
+                              Container(
+                                width: 88,
+                                height: 88,
+                                padding: const EdgeInsets.all(3),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      MWColors.cyan,
+                                      Color(0xFF6FE3FF),
+                                    ],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color:
+                                          MWColors.cyan.withValues(alpha: 0.4),
+                                      blurRadius: 24,
+                                      offset: const Offset(0, 10),
+                                    ),
+                                  ],
+                                ),
+                                child: Container(
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: MWColors.bgDeep,
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: const Icon(
+                                      Icons.medical_services_rounded,
+                                      size: 36,
+                                      color: MWColors.cyan),
+                                ),
+                              ),
+                            ],
+                          )
+                              .animate()
+                              .fadeIn(duration: 420.ms)
+                              .slideY(begin: -0.06, curve: Curves.easeOutCubic),
+
+                          const SizedBox(height: 18),
+
+                          // ── Info card ──────────────────────────────
+                          Container(
+                            decoration: BoxDecoration(
+                              color: MWColors.bgCard,
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: MWColors.border),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.18),
+                                  blurRadius: 18,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Column(children: [
+                              _InfoRow(
+                                label: 'Email',
+                                value: nurse.email,
+                                icon: Icons.email_rounded,
+                                iconBg: MWColors.cyanDim,
+                                iconColor: MWColors.cyan,
+                              ),
+                              _InfoRow(
+                                label: 'Phone',
+                                value: nurse.phoneNumber,
+                                icon: Icons.phone_rounded,
+                                iconBg: MWColors.blueDim,
+                                iconColor: MWColors.blue,
+                              ),
+                              _InfoRow(
+                                label: 'License Number',
+                                value: nurse.licenseNumber.isEmpty
+                                    ? 'Not set'
+                                    : nurse.licenseNumber,
+                                icon: Icons.badge_rounded,
+                                iconBg: MWColors.greenDim,
+                                iconColor: MWColors.green,
+                              ),
+                              _InfoRow(
+                                label: 'Ghana Card',
+                                value: nurse.ghanaCardNumber.isEmpty
+                                    ? 'Not set'
+                                    : nurse.ghanaCardNumber,
+                                icon: Icons.credit_card_rounded,
+                                iconBg: MWColors.amberDim,
+                                iconColor: MWColors.amber,
+                                isLast: true,
+                              ),
+                            ]),
+                          ).animate().fadeIn(delay: 120.ms).slideY(
+                              begin: 0.04, curve: Curves.easeOutCubic),
+
+                          const SizedBox(height: 16),
+
+                          // ── Actions card ─────────────────────────────
+                          Container(
+                            decoration: BoxDecoration(
+                              color: MWColors.bgCard,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: MWColors.border),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.14),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              children: [
+                                Material(
+                                  color: Colors.transparent,
+                                  child: InkWell(
+                                    onTap: () => _showTerms(context),
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16, vertical: 14),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 38,
+                                            height: 38,
+                                            decoration: BoxDecoration(
+                                              color: MWColors.amber
+                                                  .withValues(alpha: 0.12),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            alignment: Alignment.center,
+                                            child: const Icon(
+                                                Icons.description_rounded,
+                                                color: MWColors.amber,
+                                                size: 18),
+                                          ),
+                                          const SizedBox(width: 12),
+                                          Expanded(
+                                            child: Text('Terms & Conditions',
+                                                style: poppins(
+                                                    size: 14,
+                                                    weight: FontWeight.w500)),
+                                          ),
+                                          const Icon(
+                                              Icons.chevron_right_rounded,
                                               color: MWColors.muted,
-                                              height: 1.4)),
+                                              size: 20),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const Divider(
+                                    height: 1,
+                                    color: MWColors.border,
+                                    indent: 66,
+                                    endIndent: 16),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 14),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 38,
+                                        height: 38,
+                                        decoration: BoxDecoration(
+                                          color: MWColors.purple
+                                              .withValues(alpha: 0.12),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                        ),
+                                        alignment: Alignment.center,
+                                        child: const Icon(Icons.info_rounded,
+                                            color: MWColors.purple, size: 18),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Text('App Version',
+                                            style: poppins(
+                                                size: 14,
+                                                weight: FontWeight.w500)),
+                                      ),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 9, vertical: 3),
+                                        decoration: BoxDecoration(
+                                          color: MWColors.bgDeep,
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          border: Border.all(
+                                              color: MWColors.border),
+                                        ),
+                                        child: Text('v1.0.0',
+                                            style: poppins(
+                                                size: 12,
+                                                color: MWColors.muted)),
+                                      ),
                                     ],
                                   ),
-                                );
-                              },
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ).animate().fadeIn().slideY(begin: -0.05),
+                          ).animate().fadeIn(delay: 170.ms).slideY(
+                              begin: 0.04, curve: Curves.easeOutCubic),
 
-                      const SizedBox(height: 16),
+                          const SizedBox(height: 26),
 
-                      // ── Info card ──────────────────────────────────────
-                      Container(
-                        decoration: BoxDecoration(
-                          color: MWColors.bgCard,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: MWColors.border),
-                        ),
-                        child: Column(children: [
-                          _InfoRow(
-                            label: 'Email',
-                            value: nurse.email,
-                            icon: Icons.email_rounded,
-                            iconBg: MWColors.cyanDim,
-                            iconColor: MWColors.cyan,
-                          ),
-                          _InfoRow(
-                            label: 'Phone',
-                            value: nurse.phoneNumber,
-                            icon: Icons.phone_rounded,
-                            iconBg: MWColors.blueDim,
-                            iconColor: MWColors.blue,
-                          ),
-                          _InfoRow(
-                            label: 'License Number',
-                            value: nurse.licenseNumber.isEmpty
-                                ? 'Not set'
-                                : nurse.licenseNumber,
-                            icon: Icons.badge_rounded,
-                            iconBg: MWColors.greenDim,
-                            iconColor: MWColors.green,
-                          ),
-                          _InfoRow(
-                            label: 'Ghana Card',
-                            value: nurse.ghanaCardNumber.isEmpty
-                                ? 'Not set'
-                                : nurse.ghanaCardNumber,
-                            icon: Icons.credit_card_rounded,
-                            iconBg: MWColors.amberDim,
-                            iconColor: MWColors.amber,
-                            isLast: true,
-                          ),
-                        ]),
-                      ).animate().fadeIn(delay: 100.ms),
-
-                      const SizedBox(height: 16),
-
-                      // ── Actions card ───────────────────────────────────
-                      Container(
-                        decoration: BoxDecoration(
-                          color: MWColors.bgCard,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: MWColors.border),
-                        ),
-                        child: Column(
-                          children: [
-                            InkWell(
-                              onTap: () => _showTerms(context),
+                          // ── Logout ───────────────────────────────────
+                          Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () => _logout(context),
                               borderRadius: BorderRadius.circular(18),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 14),
+                              splashColor: MWColors.red.withValues(alpha: 0.12),
+                              child: Container(
+                                width: double.infinity,
+                                height: 56,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(18),
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      MWColors.red.withValues(alpha: 0.16),
+                                      MWColors.red.withValues(alpha: 0.06),
+                                    ],
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
+                                  ),
+                                  border: Border.all(
+                                      color:
+                                          MWColors.red.withValues(alpha: 0.4)),
+                                ),
                                 child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Container(
-                                      width: 38,
-                                      height: 38,
+                                      width: 30,
+                                      height: 30,
                                       decoration: BoxDecoration(
-                                        color: MWColors.amber
-                                            .withValues(alpha: 0.12),
-                                        borderRadius: BorderRadius.circular(10),
+                                        color:
+                                            MWColors.red.withValues(alpha: 0.16),
+                                        shape: BoxShape.circle,
                                       ),
                                       alignment: Alignment.center,
-                                      child: const Icon(
-                                          Icons.description_rounded,
-                                          color: MWColors.amber,
-                                          size: 18),
+                                      child: const Icon(Icons.logout_rounded,
+                                          color: MWColors.red, size: 16),
                                     ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Text('Terms & Conditions',
-                                          style: poppins(
-                                              size: 14,
-                                              weight: FontWeight.w500)),
-                                    ),
-                                    const Icon(Icons.chevron_right_rounded,
-                                        color: MWColors.muted, size: 20),
+                                    const SizedBox(width: 10),
+                                    Text('LOG OUT',
+                                        style: poppins(
+                                            size: 14,
+                                            weight: FontWeight.w700,
+                                            color: MWColors.red,
+                                            spacing: 1.5)),
                                   ],
                                 ),
                               ),
                             ),
-                            const Divider(
-                                height: 1,
-                                color: MWColors.border,
-                                indent: 66,
-                                endIndent: 16),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 14),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    width: 38,
-                                    height: 38,
-                                    decoration: BoxDecoration(
-                                      color: MWColors.purple
-                                          .withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: const Icon(Icons.info_rounded,
-                                        color: MWColors.purple, size: 18),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text('App Version',
-                                        style: poppins(
-                                            size: 14, weight: FontWeight.w500)),
-                                  ),
-                                  Text('v1.0.0',
-                                      style: poppins(
-                                          size: 13, color: MWColors.muted)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ).animate().fadeIn(delay: 140.ms),
-
-                      const SizedBox(height: 24),
-
-                      // ── Logout ─────────────────────────────────────────
-                      GestureDetector(
-                        onTap: () => _logout(context),
-                        child: Container(
-                          width: double.infinity,
-                          height: 54,
-                          decoration: BoxDecoration(
-                            color: MWColors.red.withValues(alpha: 0.10),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                                color: MWColors.red.withValues(alpha: 0.35)),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.logout_rounded,
-                                  color: MWColors.red, size: 18),
-                              const SizedBox(width: 8),
-                              Text('LOGOUT',
-                                  style: poppins(
-                                      size: 14,
-                                      weight: FontWeight.w700,
-                                      color: MWColors.red,
-                                      spacing: 1.5)),
-                            ],
-                          ),
-                        ),
-                      ).animate().fadeIn(delay: 180.ms),
-                    ],
-                  ),
+                          ).animate().fadeIn(delay: 220.ms),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
     );
   }
@@ -743,22 +894,30 @@ class _InfoRow extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                    color: iconBg, borderRadius: BorderRadius.circular(10)),
+                  color: iconBg,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: iconColor.withValues(alpha: 0.25)),
+                ),
                 alignment: Alignment.center,
-                child: Icon(icon, color: iconColor, size: 17),
+                child: Icon(icon, color: iconColor, size: 18),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label,
-                        style: poppins(size: 11, color: MWColors.muted)),
+                    Text(label.toUpperCase(),
+                        style: poppins(
+                            size: 10.5,
+                            weight: FontWeight.w600,
+                            color: MWColors.muted,
+                            spacing: 0.6)),
+                    const SizedBox(height: 2),
                     Text(value.isNotEmpty ? value : '—',
-                        style: poppins(size: 14, weight: FontWeight.w600)),
+                        style: poppins(size: 14.5, weight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -767,7 +926,7 @@ class _InfoRow extends StatelessWidget {
         ),
         if (!isLast)
           const Divider(
-              height: 1, color: MWColors.border, indent: 66, endIndent: 16),
+              height: 1, color: MWColors.border, indent: 70, endIndent: 16),
       ],
     );
   }
